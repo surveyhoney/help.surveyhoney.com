@@ -1,0 +1,130 @@
+/**
+ * SurveyHoney - Help Center
+ *
+ * @author    Afaan Bilal
+ * @copyright SurveyHoney LLC
+ *
+ * @link      https://surveyhoney.com
+ *
+ * Brand tokens mirror surveyhoney-web's index.css so the help center
+ * matches the in-app design system one-for-one.
+ */
+
+@import "tailwindcss";
+
+@theme {
+  --font-sans:
+    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Inter", system-ui, sans-serif;
+
+  /* Honey — primary brand (warm orange-yellow, sourced from surveyhoney.com) */
+  --color-honey-50:  #fff8eb;
+  --color-honey-100: #fef0d3;
+  --color-honey-200: #fdde9d;
+  --color-honey-300: #fdc14e;
+  --color-honey-400: #fbb029;
+  --color-honey-500: #f89a30;
+  --color-honey-600: #f46818; /* live site deep orange (CTAs) */
+  --color-honey-700: #c44e0d;
+  --color-honey-800: #93370a;
+  --color-honey-900: #6b2807;
+  --color-honey-950: #3f1604;
+
+  /* Bee — brand blue (live site's primary action / link color) */
+  --color-bee-50:  #e8eafc;
+  --color-bee-100: #d3d7f9;
+  --color-bee-200: #adb4f5;
+  --color-bee-300: #8590ee;
+  --color-bee-400: #6970e5;
+  --color-bee-500: #4e5bf9;
+  --color-bee-600: #3542da;
+  --color-bee-700: #2934b3;
+  --color-bee-800: #20298c;
+  --color-bee-900: #161c66;
+
+  /* Cream — warm neutrals (backgrounds) */
+  --color-cream-50:  #fdfaf4;
+  --color-cream-100: #f9f1e0;
+  --color-cream-200: #f3e6c5;
+  --color-cream-300: #e8d3a2;
+  --color-cream-400: #d4b577;
+
+  /* Ink — cool neutrals (text + borders, aligned to live site) */
+  --color-ink-50:  #f8fafc;
+  --color-ink-100: #f1f5f9;
+  --color-ink-200: #e2e2e2;
+  --color-ink-300: #cac9d1;
+  --color-ink-400: #9b99a8;
+  --color-ink-500: #717171;
+  --color-ink-600: #6c6a7e;
+  --color-ink-700: #4a4858;
+  --color-ink-800: #303040;
+  --color-ink-900: #202024;
+  --color-ink-950: #0c0c12;
+
+  --shadow-card:
+    0 1px 2px rgba(32, 32, 36, 0.04), 0 0 0 1px rgba(32, 32, 36, 0.05);
+  --shadow-pop:
+    0 1px 3px rgba(32, 32, 36, 0.08), 0 8px 24px rgba(32, 32, 36, 0.10);
+}
+
+:root {
+  color-scheme: light;
+}
+
+/* Tailwind v4 preflight resets <button> cursor to default — restore pointer */
+button:not(:disabled),
+[role="button"]:not(:disabled),
+summary {
+  cursor: pointer;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01", "ss03";
+  background-color: var(--color-cream-50);
+  color: var(--color-ink-900);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Subtle warm grain background — same recipe as the SPA */
+.app-bg {
+  background-image:
+    radial-gradient(at 0% 0%, rgba(244, 104, 24, 0.06) 0, transparent 40%),
+    radial-gradient(at 100% 0%, rgba(78, 91, 249, 0.04) 0, transparent 40%);
+  background-color: var(--color-cream-50);
+}
+
+/* Article body — minimal HTML allowed in CSV (br, a, b) */
+.article-body a {
+  color: var(--color-bee-600);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.article-body a:hover {
+  color: var(--color-bee-700);
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--color-ink-200);
+  border-radius: 999px;
+  border: 2px solid var(--color-cream-50);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--color-ink-300); }
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-bee-500);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}

@@ -1,0 +1,51 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { getArticles } from "../../lib/articles.ts";
+
+export async function getStaticPaths() {
+  const articles = await getArticles();
+  return articles.map((article) => ({
+    params: { id: article.id },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+---
+
+<Layout
+  title={`${article.question} | SurveyHoney Help Center`}
+  description={article.answer.replace(/<[^>]+>/g, "").slice(0, 155)}
+>
+  <nav class="mb-6 text-sm text-ink-500">
+    <a href="/" class="text-bee-600 hover:text-bee-700">Help Center</a>
+    <span class="mx-2 text-ink-400">›</span>
+    <a
+      href={`/?focus_topic=${encodeURIComponent(article.category)}`}
+      class="text-bee-600 hover:text-bee-700">{article.category}</a
+    >
+  </nav>
+
+  <article class="rounded-2xl bg-white p-6 shadow-card sm:p-10">
+    <h1 class="mb-6 font-display text-2xl font-semibold text-ink-900 sm:text-3xl">
+      {article.question}
+    </h1>
+    <div class="article-body max-w-none text-ink-700 leading-relaxed" set:html={article.answer} />
+  </article>
+
+  <section class="mt-8 rounded-2xl bg-honey-100 p-6 text-ink-800">
+    <p class="mb-2 font-medium">Didn't find what you needed?</p>
+    <p class="text-sm">
+      Email us at <a
+        href="mailto:support@surveyhoney.com"
+        class="font-medium text-honey-700 underline hover:text-honey-800"
+        >support@surveyhoney.com</a
+      > or
+      <a
+        href="https://app.surveyhoney.com/support"
+        class="font-medium text-honey-700 underline hover:text-honey-800"
+        >submit a request from the app</a
+      >.
+    </p>
+  </section>
+</Layout>

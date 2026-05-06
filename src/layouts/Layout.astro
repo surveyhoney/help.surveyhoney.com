@@ -1,0 +1,98 @@
+---
+import "../styles/global.css";
+
+type Props = {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+};
+
+const {
+  title = "Help Center | SurveyHoney",
+  description = "Answers to common questions about SurveyHoney — surveys, payouts, accounts, and more.",
+  noindex = false,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="SurveyHoney Help Center" />
+    <meta name="twitter:card" content="summary" />
+
+    <!-- Google Tag Manager -->
+    <script is:inline>
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != "dataLayer" ? "&l=" + l : "";
+        j.async = true;
+        j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, "script", "dataLayer", "GTM-N8WGGVM");
+    </script>
+  </head>
+
+  <body class="app-bg flex min-h-screen flex-col text-ink-900">
+    <noscript>
+      <iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-N8WGGVM"
+        height="0"
+        width="0"
+        style="display:none;visibility:hidden"></iframe>
+    </noscript>
+
+    <header class="sticky top-0 z-30 border-b border-ink-200 bg-white/80 backdrop-blur">
+      <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
+        <a href="/" class="flex items-center gap-3" aria-label="SurveyHoney Help Center home">
+          <img src="/brand-mark.svg" alt="SurveyHoney" class="h-7 w-auto" />
+          <span class="hidden text-sm font-medium text-ink-500 sm:inline">Help Center</span>
+        </a>
+        <a
+          href="https://app.surveyhoney.com"
+          class="text-sm font-medium text-bee-600 hover:text-bee-700"
+        >
+          Back to app →
+        </a>
+      </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
+      <slot />
+    </main>
+
+    <footer class="mt-auto border-t border-ink-200 bg-white">
+      <div
+        class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-2 px-4 py-6 text-sm text-ink-500 sm:flex-row"
+      >
+        <span>&copy; {new Date().getFullYear()} SurveyHoney LLC</span>
+        <span>
+          Need more help? <a
+            href="mailto:support@surveyhoney.com"
+            class="text-bee-600 hover:text-bee-700">support@surveyhoney.com</a
+          >
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>
